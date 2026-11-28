@@ -51,3 +51,7 @@ Tabela preservada com acabamento escuro azul-dourado, monogramas por combatente,
 ## Alpha 2.10 — tabela tática contínua
 
 Uma linha por combatente e cinco colunas fixas proporcionais. Cabeçalho único, linhas alternadas, bordas discretas, turno atual em dourado, PV com barra e percentual. Armas em linhas compactas dentro da última célula, sem cartões independentes; valores ausentes aparecem como —. Em telas estreitas a tabela mantém suas colunas e usa rolagem horizontal. Layout central ampliado sem mudar motor, persistência ou dados. 71/71 interações simuladas aprovadas. Renderização real não verificada.
+
+## Alpha 2.11 — destaque das informações
+
+Tabela contínua com separação vertical e horizontal, cabeçalhos diferenciados, iniciativa dourada, PV totais azuis, PV atuais em destaque por faixa de vida e métricas de armas em três campos distintos (ataque dourado, dano coral, alcance azul). Turno em destaque e ficha recolhida por padrão. Tabela mantém cinco colunas e uma linha por combatente. Rótulo de PV acessível e tipo de arma não definido explícito. Sem mudanças no motor, dados ou persistência. 75/75 verificações simuladas de interface aprovadas; renderização real não verificada.
