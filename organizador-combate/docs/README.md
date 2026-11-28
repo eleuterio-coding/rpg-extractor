@@ -55,3 +55,10 @@ Uma linha por combatente e cinco colunas fixas proporcionais. Cabeçalho único,
 ## Alpha 2.11 — destaque das informações
 
 Tabela contínua com separação vertical e horizontal, cabeçalhos diferenciados, iniciativa dourada, PV totais azuis, PV atuais em destaque por faixa de vida e métricas de armas em três campos distintos (ataque dourado, dano coral, alcance azul). Turno em destaque e ficha recolhida por padrão. Tabela mantém cinco colunas e uma linha por combatente. Rótulo de PV acessível e tipo de arma não definido explícito. Sem mudanças no motor, dados ou persistência. 75/75 verificações simuladas de interface aprovadas; renderização real não verificada.
+
+## Alpha 2.12 — encontro preparado: A Patrulha da Presa de Ferro
+
+Quatro orcs usando blocos SRD 5.2.1 Tough Boss, Berserker e Tough (1,750 XP). Acesso por ?encontro=patrulha-presa-de-ferro, IndexedDB independente, carga inicial apenas se não houver estado; não lê nem altera o banco principal. Sem jogadores fictícios ou iniciativa rolada. Ações especiais e traços guardados em campos legados, aplicação manual pelo Mestre. Testes: 75 regressões simuladas de interface, 11 verificações do encontro e 1 simulação de abertura com banco isolado. Navegador real não executado.
+
+### Atribuição
+This work includes material taken from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode. Translated and adapted for the encounter (NPCs portrayed as orcs; no additional species traits).

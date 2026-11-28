@@ -93,3 +93,5 @@ dialog{width:min(1000px,calc(100% - 24px))}.editor-columns{display:grid;grid-tem
 @media(min-width:1300px){.dashboard{grid-template-columns:minmax(200px,.68fr) minmax(0,3.2fr) minmax(170px,.58fr);gap:12px}}
 @media(min-width:741px) and (max-width:1299px){.dashboard{grid-template-columns:minmax(185px,.75fr) minmax(0,3fr);gap:12px}.dashboard>aside{grid-column:1/-1;position:static;max-height:none}}
 @media(max-width:740px){.dashboard>section:nth-child(2){padding:10px}.tactical-table tbody th,.tactical-table tbody td{padding:9px 8px}.table-name{min-height:44px}}
+
+.encounter-link{color:var(--gold);text-underline-offset:3px}.encounter-link:hover{color:var(--ink)}
