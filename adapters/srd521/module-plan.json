@@ -1,0 +1,68 @@
+{
+  "format": "srd-module-diagnostic/0.1",
+  "sourceSha256": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+  "baseZipSha256": "7cd0d8c8dfdc6922df6740d3e221ffc75e0d95ded26e53fef14d6269a5309c2e",
+  "modules": [
+    {
+      "id": "M01",
+      "first": 5,
+      "last": 18,
+      "name": "Fundamentos"
+    },
+    {
+      "id": "M02",
+      "first": 19,
+      "last": 27,
+      "name": "Criação e progressão"
+    },
+    {
+      "id": "M03",
+      "first": 28,
+      "last": 82,
+      "name": "Classes"
+    },
+    {
+      "id": "M04",
+      "first": 83,
+      "last": 88,
+      "name": "Origens e talentos"
+    },
+    {
+      "id": "M05",
+      "first": 89,
+      "last": 103,
+      "name": "Equipamentos"
+    },
+    {
+      "id": "M06",
+      "first": 104,
+      "last": 175,
+      "name": "Magias"
+    },
+    {
+      "id": "M07",
+      "first": 176,
+      "last": 191,
+      "name": "Glossário"
+    },
+    {
+      "id": "M08",
+      "first": 192,
+      "last": 203,
+      "name": "Recursos do Mestre"
+    },
+    {
+      "id": "M09",
+      "first": 204,
+      "last": 253,
+      "name": "Itens mágicos"
+    },
+    {
+      "id": "M10",
+      "first": 254,
+      "last": 364,
+      "name": "Criaturas"
+    }
+  ],
+  "importAllowed": false
+}
