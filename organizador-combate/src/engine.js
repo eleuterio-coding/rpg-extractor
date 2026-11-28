@@ -2,13 +2,14 @@ import { E as L } from './legacy-engine.js';
 import { I } from './initiative.js';
 import { A } from './abilities.js';
 import { W } from './weapons.js';
-export const E=(function engine(L,I,A,W){
+import { Z } from './sizes.js';
+export const E=(function engine(L,I,A,W,Z){
  const clone=x=>JSON.parse(JSON.stringify(x)),assert=(v,m)=>{if(!v)throw Error(m)};
  const int=(x,min,max)=>{assert(Number.isSafeInteger(x)&&x>=min&&x<=max,'Valor numérico inválido.');return x};
  const bool=x=>{assert(typeof x==='boolean','Indicador inválido.');return x};
  const defaults={fixedInit:'',defeated:false,hidden:false,after:null,entryRound:0};
  const fresh=()=>({...L.fresh(),version:3,paused:false});
- function normalize(u,id,legacy=false){const attrs={};for(const k of L.attrs)attrs[k]=A.normalize(u.attributes?.[k]);const raw=L.apply(L.fresh(),{type:'add',unit:{...u,attributes:attrs}}).units[0],m=legacy?defaults:u;return {...raw,attributes:attrs,weaponAttacks:W.validate(u.weaponAttacks),id,fixedInit:m.fixedInit===''?'':int(m.fixedInit,-999,999),defeated:bool(m.defeated),hidden:bool(m.hidden),after:m.after===null?null:int(m.after,1,Number.MAX_SAFE_INTEGER),entryRound:int(m.entryRound,0,Number.MAX_SAFE_INTEGER)}}
+ function normalize(u,id,legacy=false){const attrs={};for(const k of L.attrs)attrs[k]=A.normalize(u.attributes?.[k]);const raw=L.apply(L.fresh(),{type:'add',unit:{...u,attributes:attrs}}).units[0],m=legacy?defaults:u;return {...raw,size:Z.normalize(u.size,raw.identity),attributes:attrs,weaponAttacks:W.validate(u.weaponAttacks),id,fixedInit:m.fixedInit===''?'':int(m.fixedInit,-999,999),defeated:bool(m.defeated),hidden:bool(m.hidden),after:m.after===null?null:int(m.after,1,Number.MAX_SAFE_INTEGER),entryRound:int(m.entryRound,0,Number.MAX_SAFE_INTEGER)}}
  function order(s){const base=s.manual?[...s.units]:[...s.units].sort((a,b)=>b.init-a.init||a.id-b.id);return base.filter(u=>u.after===null).flatMap(u=>[u,...base.filter(v=>v.after===u.id)])}
  const note=(s,t)=>{s.log.unshift((s.round?'R'+s.round+' · ':'')+t);s.log=s.log.slice(0,300)};
  const eligible=(s,u)=>!u.defeated&&u.entryRound<=s.round;
@@ -40,4 +41,4 @@ export const E=(function engine(L,I,A,W){
  case 'reset':return fresh();default:throw Error('Ação inválida.')}
  return validate(s)}
  return {fresh,validate,apply,order,eligible,roles:L.roles,attrs:L.attrs,fields:L.fields}
-})(L,I,A,W);
+})(L,I,A,W,Z);

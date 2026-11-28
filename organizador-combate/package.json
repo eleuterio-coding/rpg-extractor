@@ -1,9 +1,9 @@
 {
   "name": "organizador-combate",
-  "version": "2.0.0-alpha.2.2",
+  "version": "2.0.0-alpha.2.3",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/engine.test.js && node tests/abilities.test.js && node tests/weapons.test.js"
+    "test": "node tests/engine.test.js && node tests/abilities.test.js && node tests/weapons.test.js && node tests/sizes.test.js"
   }
 }

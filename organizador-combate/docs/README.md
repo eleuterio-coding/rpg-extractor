@@ -19,3 +19,7 @@ Ficha visível: nome, tipo, CA, iniciativa, bônus, PV, seis atributos, modifica
 ## Alpha 2.2 — combate manual simplificado
 
 Iniciativa inserida manualmente; removidos da interface rolagens, seleção coletiva, vantagem/desvantagem e iniciativa fixa. Código e valores históricos de iniciativa preservados para compatibilidade, sem controles ativos na interface. Cadastro e ficha em colunas responsivas. Armas dos inimigos: nome, bônus de ataque, dano textual e alcance, sem rolagem ou aplicação automática. Campo aditivo weaponAttacks, valor padrão [], preservado em duplicação, undo e recarga. Texto legado de ações não é automaticamente classificado como arma. Testes: 71 de regressão + 50 de atributos + 13 de armas executados. Navegador não executado.
+
+## Alpha 2.3 — tamanho e deslocamento
+
+Campo combinado substituído por seleção de tamanho D&D; tamanho reconhecível no início de identidade legada (português/inglês) é recuperado automaticamente, sem apagar o texto original. Identidades não reconhecidas deixam tamanho vazio. Tipo de combatente (Jogador/Aliado/Inimigo/Neutro) continua como categoria operacional. Testes executados: 134 regressões e 16 novas verificações. Navegador não executado.
