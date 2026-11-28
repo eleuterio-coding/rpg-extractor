@@ -23,3 +23,7 @@ Iniciativa inserida manualmente; removidos da interface rolagens, seleção cole
 ## Alpha 2.3 — tamanho e deslocamento
 
 Campo combinado substituído por seleção de tamanho D&D; tamanho reconhecível no início de identidade legada (português/inglês) é recuperado automaticamente, sem apagar o texto original. Identidades não reconhecidas deixam tamanho vazio. Tipo de combatente (Jogador/Aliado/Inimigo/Neutro) continua como categoria operacional. Testes executados: 134 regressões e 16 novas verificações. Navegador não executado.
+
+## Alpha 2.4 — inicialização e atributos
+
+Bundle único versionado, gerado dos módulos com npm run build, evita mistura de módulos em cache. Inicialização mostra falhas e oferece recarga; banco e schemas mantidos. MOD é somente leitura, atualizado em input/change com sinal explícito; salvaguarda manual mantida. Testes: 150 regressões e 30 interações simuladas com DOM e persistência em memória (motor/schema reais). Bundle verificado por sintaxe. Navegador físico e IndexedDB real não executados; causa exata do problema relatado não reproduzida no ambiente simulado.
