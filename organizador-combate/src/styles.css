@@ -6,3 +6,14 @@ main{max-width:1680px;padding-top:18px}h1{font-size:clamp(26px,3vw,40px)}.dashbo
 .initiative-tools{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.initiative-tools label{display:flex;align-items:center;gap:8px;margin:4px 0}.initiative-tools input,.group-check{width:18px;height:18px;accent-color:var(--gold);margin:0}.unit.defeated{opacity:.65;border-style:dashed}.unit.defeated .unit-select strong{text-decoration:line-through}[hidden]{display:none!important}.initiative-tools .controls{margin-top:8px}.sheet-card .controls button{font-size:13px}
 
 .attributes input[readonly]{background:#243140;color:var(--muted);cursor:default;opacity:1;border-color:#344454}
+
+/* Fichas compactas, leitura em colunas, sem controles de dados. */
+.dashboard{grid-template-columns:minmax(205px,.8fr) minmax(0,2.6fr) minmax(180px,.65fr)}
+.combat-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}
+.combat-stat{min-width:0;background:#192330;border:1px solid var(--line);border-radius:8px;padding:7px;text-align:center}
+.combat-stat small{display:block;font-size:11px}.combat-stat strong{display:block;font-size:18px;color:var(--gold);overflow-wrap:anywhere}
+.sheet-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.sheet-columns.single{grid-template-columns:1fr}
+.sheet-columns>*{min-width:0}.weapon-item{padding:8px 0;border-bottom:1px solid var(--line)}.weapon-item p{margin:4px 0;font-size:13px}
+dialog{width:min(1000px,calc(100% - 24px))}.editor-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.editor-columns>*{min-width:0}.editor-columns .sheet-editor{margin:0;padding:0;border:0}.editor-main h3,.weapon-editor h3{color:var(--gold);font-size:16px;margin:0 0 10px}
+.weapon-editor{border-top:1px solid var(--line);margin:16px 0;padding-top:12px}.weapon-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;padding:10px;border:1px solid var(--line);border-radius:8px}.weapon-remove{grid-column:1/-1;justify-self:start}
+@media(max-width:1120px){.dashboard{grid-template-columns:minmax(205px,.8fr) minmax(0,2.6fr)}}@media(max-width:740px){.dashboard,.editor-columns,.sheet-columns{grid-template-columns:minmax(0,1fr)}.combat-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.combat-stat strong{font-size:16px}}
