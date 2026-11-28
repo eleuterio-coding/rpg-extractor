@@ -31,3 +31,7 @@ Bundle único versionado, gerado dos módulos com npm run build, evita mistura d
 ## Alpha 2.5 — tipo de ataque e bônus
 
 Armas: corpo a corpo (FOR), à distância (DES). Bônus base calculado por atributo, editável como total com ajuste adicional preservado ao alterar atributo; apagar o total restaura o base. Ao mudar tipo, ajuste volta a zero. Armas legadas sem tipo preservam bônus original até classificação manual. Sem proficiência presumida, sem rolagens. Testes: 27/27 verificações aprovadas de armas, 34/34 interações simuladas. Navegador real não executado.
+
+## Alpha 2.6 — iniciativa padrão
+
+Novos combatentes usam MOD de DES como valor inicial de iniciativa e bônus; ambos acompanham DES até edição manual. Apagar um campo e sair dele restaura padrão. Sem DES, iniciativa inicial 0 e bônus vazio. Iniciativa já cadastrada não é recalculada ao abrir edição; invocações mantêm iniciativa do invocador. Iniciativa real continua sendo resultado de dado físico mais bônus; nenhum dado virtual. Testes de motor: 71/71 verificações aprovadas; 7/7 verificações de iniciativa padrão aprovadas; 41/41 interações simuladas. Navegador real não executado.
