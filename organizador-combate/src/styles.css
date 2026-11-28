@@ -35,3 +35,33 @@ dialog{width:min(1000px,calc(100% - 24px))}.editor-columns{display:grid;grid-tem
 .table-hp{font-weight:650;color:var(--green)}
 .close-sheet{float:right;min-height:32px;font-size:12px;margin:0 0 8px 8px}
 @media(max-width:740px){.combat-table th,.combat-table td{padding:6px 4px}.table-name{min-height:44px}}
+
+/* Painel visual: números destacados e ataques separados por métrica. */
+.visual-table{border-collapse:separate;border-spacing:0 8px;min-width:550px;font-variant-numeric:tabular-nums}
+.visual-table thead th{background:transparent;border:0;padding:6px 8px 0;text-transform:uppercase;letter-spacing:.025em;font-size:11px;white-space:normal}
+.visual-table tbody th,.visual-table tbody td{background:#131e29;border-top:1px solid #344454;border-bottom:1px solid #344454;padding:10px 8px;vertical-align:middle}
+.visual-table tbody th:first-child{border-left:3px solid #344454;border-radius:9px 0 0 9px}
+.visual-table tbody td:last-child{border-right:1px solid #344454;border-radius:0 9px 9px 0}
+.visual-table .current th,.visual-table .current td{background:#262a2c;border-top-color:var(--gold);border-bottom-color:var(--gold)}
+.visual-table .current th:first-child,.visual-table .current td:last-child{border-color:var(--gold)}
+.visual-table .current{background:none;box-shadow:none}
+.visual-table .table-name{font-size:15px;line-height:1.25;min-height:28px}
+.table-name::after{content:' ▸';color:var(--muted);font-size:12px}.table-name[aria-expanded=true]::after{content:' ▾'}
+.table-role{font-size:11px!important;color:var(--muted)}.table-role[data-role="Inimigo"]{color:#ffb3ac}.table-role[data-role="Jogador"],.table-role[data-role="Aliado"]{color:#a6c7f2}
+.table-states{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}.table-states:empty{display:none}
+.table-state{font-size:10px;line-height:1.3;border:1px solid var(--line);padding:3px 5px;border-radius:5px;font-weight:600;color:var(--muted)}.table-state.active{color:var(--gold);border-color:var(--gold)}.table-state.defeated{color:var(--red)}
+.init-number{display:inline-flex;justify-content:center;align-items:center;background:#362e23;color:var(--gold);border:1px solid #705737;border-radius:10px;font-size:24px;line-height:1;min-width:44px;min-height:44px;padding:5px}
+.max-number{font-size:20px;color:#b8c5d2}.hp-number{font-size:24px;line-height:1.2;display:block}
+.visual-table .table-hp{min-width:82px;color:var(--green)}.visual-table .table-hp.wounded{color:var(--gold)}.visual-table .table-hp.critical,.visual-table .table-hp.empty{color:var(--red)}
+.table-life{display:block;width:100%;min-width:65px;height:8px;margin:6px 0 0;accent-color:currentColor;appearance:none;border:0;border-radius:8px;background:#344454;overflow:hidden}
+.table-life::-webkit-progress-bar{background:#344454;border-radius:8px}.table-life::-webkit-progress-value{background:currentColor;border-radius:8px}.table-life::-moz-progress-bar{background:currentColor;border-radius:8px}
+.table-temp{color:#9fc4ff;margin-top:4px}
+.visual-table .table-attacks{min-width:180px;width:46%}
+.visual-weapon{border:1px solid #344454;background:#192330;padding:8px;border-radius:7px}
+.visual-weapon+.visual-weapon{margin-top:6px;padding-top:8px}
+.weapon-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;margin-bottom:5px}
+.weapon-heading>strong{font-size:14px}.weapon-kind{font-size:10px!important;color:var(--muted)}
+.weapon-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.weapon-metric{border-radius:5px;background:#111a24;padding:4px 6px;overflow-wrap:anywhere}.weapon-metric small{font-size:10px!important;letter-spacing:.03em;text-transform:uppercase}.weapon-metric strong{font-size:12px;display:block;line-height:1.35}.weapon-metric.attack strong{color:var(--gold);font-size:18px}.weapon-metric.damage strong{color:#ffb3ac}.weapon-metric.range{grid-column:1/-1}
+@media(min-width:1360px){.weapon-values{grid-template-columns:minmax(45px,.6fr) minmax(80px,1.5fr) minmax(65px,1fr)}.weapon-metric.range{grid-column:auto}}
+@media(max-width:740px){.visual-table tbody th,.visual-table tbody td{padding:8px 5px}.visual-table .table-name{min-height:44px}}

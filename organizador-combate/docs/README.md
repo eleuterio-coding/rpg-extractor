@@ -39,3 +39,7 @@ Novos combatentes usam MOD de DES como valor inicial de iniciativa e bônus; amb
 ## Alpha 2.7 — painel compacto
 
 No modo Painel, a coluna central exibe tabela com todos os combatentes na ordem corrente: nome, iniciativa, PV totais, PV atuais (temporários sinalizados), ataques de armas dos inimigos (nome, tipo, bônus, dano e alcance). Fichas completas recolhidas ao entrar no Painel e ao carregar a página; clicar no nome na tabela ou lista lateral abre/recolhe uma ficha; não abre automaticamente ao mudar turno. Controles anteriores disponíveis na ficha aberta, Todas as fichas mantém comportamento anterior. Preferência de modo preservada; abertura de ficha é estado transitório. Testes: 56/56 interações simuladas. Motor, banco e schemas não modificados. Navegador real não executado.
+
+## Alpha 2.8 — painel visual
+
+Mantém as cinco colunas e fichas recolhidas. Iniciativa em bloco destacado, PV máximos e atuais em números grandes e barra proporcional; cores indicam faixas de PV (acima de 50%, até 50%, até 25%, zero), apenas referência visual, sem efeitos mecânicos. Ataques separados em blocos por arma com nome, tipo, bônus, dano e alcance. Turno atual e estados sinalizados em texto. Tabela com rolagem horizontal em telas estreitas. Testes: 64/64 interações simuladas executadas; sem alteração do motor ou banco. Navegador real não executado.

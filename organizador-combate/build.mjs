@@ -5,4 +5,4 @@ const bundle=function bundle(source,names){
  return '// Gerado por build.mjs — não editar manualmente.\n(()=>{"use strict";const modules=Object.create(null);try{\n'+mods.join('\n')+'\n}catch(e){const s=document.getElementById("status");if(s)s.textContent="Falha de inicialização: "+(e?.message||e);const r=document.getElementById("reload");if(r){r.hidden=false;r.disabled=false;}console.error(e)}})();\n';
 };
 const source=Object.fromEntries(names.map(n=>['src/'+n+'.js',readFileSync(new URL('./src/'+n+'.js',import.meta.url),'utf8')]));
-writeFileSync(new URL('./app-alpha-2.7.js',import.meta.url),bundle(source,names));
+writeFileSync(new URL('./app-alpha-2.8.js',import.meta.url),bundle(source,names));
