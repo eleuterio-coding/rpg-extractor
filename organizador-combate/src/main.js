@@ -1,7 +1,7 @@
 import { P } from './storage.js';
 import { $ } from './dom.js';
 import { createView } from './view.js';
-let db=null,doc=null,busy=false,blocked=false;const ctx={doc:()=>doc,busy:()=>busy||blocked,dispatch};const view=createView(ctx);
+let db=null,doc=null,busy=false,blocked=false;const ctx={doc:()=>doc,busy:()=>busy||blocked,pending:()=>busy,dispatch};const view=createView(ctx);
 function status(t){$('status').textContent=t}
 function lock(x){busy=x;$('workspace').setAttribute('aria-busy',String(x));$('workspace').inert=x||blocked||!doc;$('reload').disabled=x}
 function fail(e){status(e?.message||'Falha no armazenamento.');$('reload').hidden=false}
