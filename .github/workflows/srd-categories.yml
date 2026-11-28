@@ -1,0 +1,34 @@
+name: SRD category normalization isolated
+on:
+  push:
+    branches: [dev/srd-5.2.1]
+    paths:
+      - 'adapters/srd521/categories.py'
+      - 'tests/test_srd_categories.py'
+      - '.github/workflows/srd-categories.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  categories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: SRD-5.2.1-catalog-rascunho
+          run-id: 46177101721
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/catalog
+      - name: Normalize pinned catalog
+        run: |
+          python3 -m unittest discover -s tests -p test_srd_categories.py -v
+          python3 adapters/srd521/categories.py "$RUNNER_TEMP/catalog/SRD-5.2.1-catalog-rascunho.zip" "$RUNNER_TEMP/SRD-5.2.1-categories-rascunho.zip"
+          python3 -m zipfile -t "$RUNNER_TEMP/SRD-5.2.1-categories-rascunho.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SRD-5.2.1-categories-rascunho
+          path: ${{ runner.temp }}/SRD-5.2.1-categories-rascunho.zip
+          retention-days: 7
+          if-no-files-found: error
