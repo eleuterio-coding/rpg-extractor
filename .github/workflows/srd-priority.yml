@@ -1,0 +1,34 @@
+name: SRD priority categories isolated
+on:
+  push:
+    branches: [dev/srd-5.2.1]
+    paths:
+      - 'adapters/srd521/priority.py'
+      - 'tests/test_srd_priority.py'
+      - '.github/workflows/srd-priority.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  priority:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: SRD-5.2.1-catalog-rascunho
+          run-id: 46177101721
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/catalog
+      - name: Normalize priority tables and entities
+        run: |
+          python3 -m unittest discover -s tests -p test_srd_priority.py -v
+          python3 adapters/srd521/priority.py "$RUNNER_TEMP/catalog/SRD-5.2.1-catalog-rascunho.zip" "$RUNNER_TEMP/SRD-5.2.1-priority-rascunho.zip"
+          python3 -m zipfile -t "$RUNNER_TEMP/SRD-5.2.1-priority-rascunho.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SRD-5.2.1-priority-rascunho
+          path: ${{ runner.temp }}/SRD-5.2.1-priority-rascunho.zip
+          retention-days: 7
+          if-no-files-found: error
