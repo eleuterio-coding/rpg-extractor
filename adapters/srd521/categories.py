@@ -100,7 +100,7 @@ def build(path,out):
     files={"records.jsonl":b"".join(canonical(r)+b"\n" for r in records),"remainder.jsonl":b"".join(canonical(r)+b"\n" for r in remainder),"checkpoint.json":canonical(cp)}
     files["sha256.json"]=canonical({k:sha(v) for k,v in files.items()})
     with zipfile.ZipFile(out,"x",compression=zipfile.ZIP_STORED) as z:
-        for k,v in sorted(files.items()):z.writestr(zipfile.ZipInfo(k,date_time=(1980,1,1,0,0)),v)
+        for k,v in sorted(files.items()):z.writestr(zipfile.ZipInfo(k,date_time=(1980,1,1,0,0,0)),v)
     result={"counts":counts,"remaining":len(remainder),"fields":sum(len(r["fields"]) for r in records),"dependencies":sum(len(r["dependencies"]) for r in records),"pending":dict(collections.Counter(p for r in records for p in r["pending"])),"zipSha256":sha(Path(out).read_bytes()),"importAllowed":False}
     print(json.dumps(result,sort_keys=True))
     return result
