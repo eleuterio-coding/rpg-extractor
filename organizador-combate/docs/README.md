@@ -35,3 +35,7 @@ Armas: corpo a corpo (FOR), à distância (DES). Bônus base calculado por atrib
 ## Alpha 2.6 — iniciativa padrão
 
 Novos combatentes usam MOD de DES como valor inicial de iniciativa e bônus; ambos acompanham DES até edição manual. Apagar um campo e sair dele restaura padrão. Sem DES, iniciativa inicial 0 e bônus vazio. Iniciativa já cadastrada não é recalculada ao abrir edição; invocações mantêm iniciativa do invocador. Iniciativa real continua sendo resultado de dado físico mais bônus; nenhum dado virtual. Testes de motor: 71/71 verificações aprovadas; 7/7 verificações de iniciativa padrão aprovadas; 41/41 interações simuladas. Navegador real não executado.
+
+## Alpha 2.7 — painel compacto
+
+No modo Painel, a coluna central exibe tabela com todos os combatentes na ordem corrente: nome, iniciativa, PV totais, PV atuais (temporários sinalizados), ataques de armas dos inimigos (nome, tipo, bônus, dano e alcance). Fichas completas recolhidas ao entrar no Painel e ao carregar a página; clicar no nome na tabela ou lista lateral abre/recolhe uma ficha; não abre automaticamente ao mudar turno. Controles anteriores disponíveis na ficha aberta, Todas as fichas mantém comportamento anterior. Preferência de modo preservada; abertura de ficha é estado transitório. Testes: 56/56 interações simuladas. Motor, banco e schemas não modificados. Navegador real não executado.

@@ -17,3 +17,21 @@ main{max-width:1680px;padding-top:18px}h1{font-size:clamp(26px,3vw,40px)}.dashbo
 dialog{width:min(1000px,calc(100% - 24px))}.editor-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.editor-columns>*{min-width:0}.editor-columns .sheet-editor{margin:0;padding:0;border:0}.editor-main h3,.weapon-editor h3{color:var(--gold);font-size:16px;margin:0 0 10px}
 .weapon-editor{border-top:1px solid var(--line);margin:16px 0;padding-top:12px}.weapon-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;padding:10px;border:1px solid var(--line);border-radius:8px}.weapon-remove{grid-column:1/-1;justify-self:start}
 @media(max-width:1120px){.dashboard{grid-template-columns:minmax(205px,.8fr) minmax(0,2.6fr)}}@media(max-width:740px){.dashboard,.editor-columns,.sheet-columns{grid-template-columns:minmax(0,1fr)}.combat-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.combat-stat strong{font-size:16px}}
+
+/* Resumo do modo Painel: fichas recolhidas até seleção explícita. */
+.combat-table-scroll{overflow-x:auto;max-width:100%;margin-top:12px;scroll-margin-top:12px}
+.combat-table{width:100%;min-width:460px;border-collapse:collapse;font-size:13px}
+.combat-table th,.combat-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;vertical-align:top}
+.combat-table thead th{font-size:12px;color:var(--gold);white-space:nowrap;background:#131e29}
+.combat-table th:first-child,.combat-table th:last-child,.combat-table td:last-child{text-align:left}
+.combat-table-name{min-width:100px;overflow-wrap:anywhere}
+.table-name{background:transparent;border:0;color:var(--ink);font-size:13px;text-align:left;padding:2px 0;min-height:32px;white-space:normal;overflow-wrap:anywhere;width:100%}
+.table-name:hover,.table-name[aria-expanded=true]{color:var(--gold);text-decoration:underline}
+.combat-table small{display:block;font-weight:400;line-height:1.4;font-size:12px}
+.table-attacks{min-width:145px;overflow-wrap:anywhere}
+.table-weapon+.table-weapon{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.combat-table-row.current{background:#34312b;box-shadow:inset 3px 0 var(--gold)}
+.combat-table-row.defeated .table-name{text-decoration:line-through;color:var(--muted)}
+.table-hp{font-weight:650;color:var(--green)}
+.close-sheet{float:right;min-height:32px;font-size:12px;margin:0 0 8px 8px}
+@media(max-width:740px){.combat-table th,.combat-table td{padding:6px 4px}.table-name{min-height:44px}}
