@@ -47,3 +47,7 @@ Mantém as cinco colunas e fichas recolhidas. Iniciativa em bloco destacado, PV 
 ## Alpha 2.9 — refinamento visual
 
 Tabela preservada com acabamento escuro azul-dourado, monogramas por combatente, acentos de categoria, turno destacado, percentual e barra de PV, cartões compactos por arma e estado vazio. Coluna central ampliada em desktop; rolagem horizontal em telas estreitas. Sem dependências externas ou imagens remotas. Nenhuma alteração no motor, banco ou regras. Testes: 69/69 interações simuladas aprovadas; aparência no navegador real não verificada.
+
+## Alpha 2.10 — tabela tática contínua
+
+Uma linha por combatente e cinco colunas fixas proporcionais. Cabeçalho único, linhas alternadas, bordas discretas, turno atual em dourado, PV com barra e percentual. Armas em linhas compactas dentro da última célula, sem cartões independentes; valores ausentes aparecem como —. Em telas estreitas a tabela mantém suas colunas e usa rolagem horizontal. Layout central ampliado sem mudar motor, persistência ou dados. 71/71 interações simuladas aprovadas. Renderização real não verificada.

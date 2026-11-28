@@ -18,106 +18,72 @@ dialog{width:min(1000px,calc(100% - 24px))}.editor-columns{display:grid;grid-tem
 .weapon-editor{border-top:1px solid var(--line);margin:16px 0;padding-top:12px}.weapon-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;padding:10px;border:1px solid var(--line);border-radius:8px}.weapon-remove{grid-column:1/-1;justify-self:start}
 @media(max-width:1120px){.dashboard{grid-template-columns:minmax(205px,.8fr) minmax(0,2.6fr)}}@media(max-width:740px){.dashboard,.editor-columns,.sheet-columns{grid-template-columns:minmax(0,1fr)}.combat-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.combat-stat strong{font-size:16px}}
 
-/* Resumo do modo Painel: fichas recolhidas até seleção explícita. */
-.combat-table-scroll{overflow-x:auto;max-width:100%;margin-top:12px;scroll-margin-top:12px}
-.combat-table{width:100%;min-width:460px;border-collapse:collapse;font-size:13px}
-.combat-table th,.combat-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;vertical-align:top}
-.combat-table thead th{font-size:12px;color:var(--gold);white-space:nowrap;background:#131e29}
-.combat-table th:first-child,.combat-table th:last-child,.combat-table td:last-child{text-align:left}
-.combat-table-name{min-width:100px;overflow-wrap:anywhere}
-.table-name{background:transparent;border:0;color:var(--ink);font-size:13px;text-align:left;padding:2px 0;min-height:32px;white-space:normal;overflow-wrap:anywhere;width:100%}
+
+/* Alpha 2.10 — tabela tática contínua, uma linha por combatente. */
+.dashboard>section:nth-child(2){background:#18232f;border-color:#3b4b5f;padding:16px}
+.dashboard>section:nth-child(2)>.controls{gap:6px;padding-bottom:14px}
+.dashboard>section:nth-child(2)>.controls h2{margin:0 auto 0 0;letter-spacing:-.025em}
+.dashboard>section:nth-child(2)>.controls button{font-size:12px;min-height:36px;padding:6px 12px}
+.combat-table-scroll{overflow:auto;max-width:100%;border:1px solid #3b4c5e;border-radius:10px;scroll-margin-top:12px;scrollbar-color:#53647a #111a24;scrollbar-width:thin;background:#14202d}
+.tactical-table{width:100%;min-width:680px;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
+.tactical-table thead th{background:#233245;color:#d7e2ee;text-align:left;font-size:11px;font-weight:700;letter-spacing:.035em;padding:13px 12px;border-bottom:1px solid #495c72;line-height:1.3}
+.tactical-table thead th:nth-child(1){width:23%}
+.tactical-table thead th:nth-child(2){width:10%}
+.tactical-table thead th:nth-child(3){width:11%}
+.tactical-table thead th:nth-child(4){width:15%}
+.tactical-table thead th:nth-child(5){width:41%}
+.tactical-table thead th:nth-child(n+2):nth-child(-n+4){text-align:center}
+.tactical-table tbody th,.tactical-table tbody td{background:#14202d;padding:12px 10px;border-bottom:1px solid #304153;vertical-align:middle;text-align:center;overflow-wrap:anywhere}
+.tactical-table tbody tr:nth-child(even) th,.tactical-table tbody tr:nth-child(even) td{background:#192635}
+.tactical-table tbody tr:last-child th,.tactical-table tbody tr:last-child td{border-bottom:0}
+.tactical-table tbody th:first-child{text-align:left;border-left:3px solid transparent;padding-left:10px}
+.tactical-table tbody th[data-role="Inimigo"]{border-left-color:#b97878}
+.tactical-table tbody th[data-role="Jogador"]{border-left-color:#7ca6db}
+.tactical-table tbody th[data-role="Aliado"]{border-left-color:#70b6a0}
+.tactical-table tbody td:last-child{text-align:left;border-left:1px solid #304153}
+.tactical-table tbody tr.current th,.tactical-table tbody tr.current td{background:#302b26;box-shadow:inset 0 1px #a4824c,inset 0 -1px #a4824c}
+.tactical-table tbody tr.current th:first-child{border-left-color:#f4bf70}
+.tactical-table tbody tr.current td:last-child{border-left-color:#584a35}
+.table-name{position:relative;background:none;border:none;width:100%;min-height:32px;text-align:left;padding:0 0 0 31px;font-size:14px;font-weight:700;line-height:1.35;overflow-wrap:anywhere;color:var(--ink)}
+.table-name::before{content:attr(data-initial);position:absolute;left:0;top:0;display:grid;place-items:center;width:24px;height:26px;border-radius:5px;background:#293c54;color:#bcd7f5;font-size:13px}
+[data-role="Inimigo"] .table-name::before{background:#412d36;color:#f1b6b6}
+[data-role="Aliado"] .table-name::before{background:#25443d;color:#a8dcc9}
+[data-role="Neutro"] .table-name::before{background:#334151;color:#d2dce7}
+.table-name::after{content:' ›';color:#a9b9cb}.table-name[aria-expanded=true]::after{content:' ↓'}
 .table-name:hover,.table-name[aria-expanded=true]{color:var(--gold);text-decoration:underline}
-.combat-table small{display:block;font-weight:400;line-height:1.4;font-size:12px}
-.table-attacks{min-width:145px;overflow-wrap:anywhere}
-.table-weapon+.table-weapon{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
-.combat-table-row.current{background:#34312b;box-shadow:inset 3px 0 var(--gold)}
-.combat-table-row.defeated .table-name{text-decoration:line-through;color:var(--muted)}
-.table-hp{font-weight:650;color:var(--green)}
+.table-role{display:block;padding-left:31px;font-size:11px;line-height:1.25;color:#afc3da;font-weight:400}
+.table-role[data-role="Inimigo"]{color:#e7aaaa}.table-role[data-role="Aliado"]{color:#a8dcc9}
+.table-states{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.table-states:empty{display:none}
+.table-state{font-size:10px;font-weight:600;line-height:1.4;color:#b6c5d5}
+.table-state+.table-state::before{content:'·';margin-right:4px}
+.table-state.active{color:#ffdc9d}.table-state.active::before{content:'●';font-size:8px;margin-right:4px}
+.table-state.defeated{color:#ffb6b6}
+.tactical-table .defeated .table-name{text-decoration:line-through;color:#b0bdcb}
+.init-number{display:inline-grid;place-items:center;min-width:36px;min-height:36px;padding:3px 5px;border:1px solid #6d583b;border-radius:7px;background:#302a23;color:#ffda96;font-weight:750;font-size:21px;line-height:1.2}
+.max-number{font-weight:600;font-size:19px;color:#c6d2e0}
+.hp-number{font-size:23px;font-weight:750;line-height:1.2;display:block}
+.table-hp{color:var(--green)}.table-hp.wounded{color:var(--gold)}.table-hp.critical,.table-hp.empty{color:var(--red)}
+.table-life{display:block;width:100%;height:6px;margin:6px 0 0;accent-color:currentColor;appearance:none;border:0;border-radius:6px;background:#35465a;overflow:hidden}
+.table-life::-webkit-progress-bar{background:#35465a;border-radius:6px}.table-life::-webkit-progress-value{background:currentColor;border-radius:6px}.table-life::-moz-progress-bar{background:currentColor;border-radius:6px}
+.hp-percent{display:block;font-size:10px;margin-top:3px;color:#b9c6d5}
+.table-temp{display:block;font-size:11px;color:#a9caff;margin-top:4px}
+.table-attacks{min-width:0}
+.tactical-table .visual-weapon{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+.tactical-table .visual-weapon+.visual-weapon{margin-top:8px;padding-top:8px;border-top:1px solid #3b4b5e}
+.weapon-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px}
+.weapon-heading>strong{font-size:13px;color:#edf3fa;line-height:1.25}
+.weapon-kind{font-size:10px;color:#a5b8cc;line-height:1.2}
+.visual-weapon[data-kind="melee"] .weapon-heading>strong::before{content:'◆';font-size:9px;color:#e0b17b;margin-right:5px}
+.visual-weapon[data-kind="ranged"] .weapon-heading>strong::before{content:'◎';font-size:11px;color:#a6c7f2;margin-right:5px}
+.weapon-values{display:grid;grid-template-columns:minmax(36px,.7fr) minmax(0,1.4fr) minmax(0,1fr);gap:6px;align-items:start}
+.weapon-metric{min-width:0;overflow-wrap:anywhere}
+.weapon-metric small{display:block;font-size:10px;color:#b2c3d6;line-height:1.3}
+.weapon-metric strong{display:block;font-size:12px;line-height:1.35;font-weight:650}
+.weapon-metric.attack strong{color:#ffda96;font-size:16px;line-height:1.1}
+.weapon-metric.damage strong{color:#f2b8a6}.weapon-metric.range strong{color:#bcd2e9}
+.panel-empty{padding:20px;text-align:center;color:#c5d3e1}
+.panel-empty strong{color:var(--gold)}.panel-empty p{margin:6px 0;font-size:13px}
 .close-sheet{float:right;min-height:32px;font-size:12px;margin:0 0 8px 8px}
-@media(max-width:740px){.combat-table th,.combat-table td{padding:6px 4px}.table-name{min-height:44px}}
-
-/* Painel visual: números destacados e ataques separados por métrica. */
-.visual-table{border-collapse:separate;border-spacing:0 8px;min-width:550px;font-variant-numeric:tabular-nums}
-.visual-table thead th{background:transparent;border:0;padding:6px 8px 0;text-transform:uppercase;letter-spacing:.025em;font-size:11px;white-space:normal}
-.visual-table tbody th,.visual-table tbody td{background:#131e29;border-top:1px solid #344454;border-bottom:1px solid #344454;padding:10px 8px;vertical-align:middle}
-.visual-table tbody th:first-child{border-left:3px solid #344454;border-radius:9px 0 0 9px}
-.visual-table tbody td:last-child{border-right:1px solid #344454;border-radius:0 9px 9px 0}
-.visual-table .current th,.visual-table .current td{background:#262a2c;border-top-color:var(--gold);border-bottom-color:var(--gold)}
-.visual-table .current th:first-child,.visual-table .current td:last-child{border-color:var(--gold)}
-.visual-table .current{background:none;box-shadow:none}
-.visual-table .table-name{font-size:15px;line-height:1.25;min-height:28px}
-.table-name::after{content:' ▸';color:var(--muted);font-size:12px}.table-name[aria-expanded=true]::after{content:' ▾'}
-.table-role{font-size:11px!important;color:var(--muted)}.table-role[data-role="Inimigo"]{color:#ffb3ac}.table-role[data-role="Jogador"],.table-role[data-role="Aliado"]{color:#a6c7f2}
-.table-states{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}.table-states:empty{display:none}
-.table-state{font-size:10px;line-height:1.3;border:1px solid var(--line);padding:3px 5px;border-radius:5px;font-weight:600;color:var(--muted)}.table-state.active{color:var(--gold);border-color:var(--gold)}.table-state.defeated{color:var(--red)}
-.init-number{display:inline-flex;justify-content:center;align-items:center;background:#362e23;color:var(--gold);border:1px solid #705737;border-radius:10px;font-size:24px;line-height:1;min-width:44px;min-height:44px;padding:5px}
-.max-number{font-size:20px;color:#b8c5d2}.hp-number{font-size:24px;line-height:1.2;display:block}
-.visual-table .table-hp{min-width:82px;color:var(--green)}.visual-table .table-hp.wounded{color:var(--gold)}.visual-table .table-hp.critical,.visual-table .table-hp.empty{color:var(--red)}
-.table-life{display:block;width:100%;min-width:65px;height:8px;margin:6px 0 0;accent-color:currentColor;appearance:none;border:0;border-radius:8px;background:#344454;overflow:hidden}
-.table-life::-webkit-progress-bar{background:#344454;border-radius:8px}.table-life::-webkit-progress-value{background:currentColor;border-radius:8px}.table-life::-moz-progress-bar{background:currentColor;border-radius:8px}
-.table-temp{color:#9fc4ff;margin-top:4px}
-.visual-table .table-attacks{min-width:180px;width:46%}
-.visual-weapon{border:1px solid #344454;background:#192330;padding:8px;border-radius:7px}
-.visual-weapon+.visual-weapon{margin-top:6px;padding-top:8px}
-.weapon-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;margin-bottom:5px}
-.weapon-heading>strong{font-size:14px}.weapon-kind{font-size:10px!important;color:var(--muted)}
-.weapon-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-.weapon-metric{border-radius:5px;background:#111a24;padding:4px 6px;overflow-wrap:anywhere}.weapon-metric small{font-size:10px!important;letter-spacing:.03em;text-transform:uppercase}.weapon-metric strong{font-size:12px;display:block;line-height:1.35}.weapon-metric.attack strong{color:var(--gold);font-size:18px}.weapon-metric.damage strong{color:#ffb3ac}.weapon-metric.range{grid-column:1/-1}
-@media(min-width:1360px){.weapon-values{grid-template-columns:minmax(45px,.6fr) minmax(80px,1.5fr) minmax(65px,1fr)}.weapon-metric.range{grid-column:auto}}
-@media(max-width:740px){.visual-table tbody th,.visual-table tbody td{padding:8px 5px}.visual-table .table-name{min-height:44px}}
-
-/* Alpha 2.9: mesa de batalha — hierarquia de leitura, acabamento e densidade. */
-.dashboard>section:nth-child(2){background:linear-gradient(145deg,#202c3a 0,#18232f 180px,#18232f 100%);border-color:#3d4d60;box-shadow:0 12px 30px #080e1738;padding:16px}
-.dashboard>section:nth-child(2)>.controls{gap:5px;padding-bottom:12px;border-bottom:1px solid #39495a}
-.dashboard>section:nth-child(2)>.controls h2{margin:0 auto 0 0;letter-spacing:-.025em;font-size:20px}
-.dashboard>section:nth-child(2)>.controls button{font-size:12px;min-height:34px;padding:6px 12px;border-radius:7px}
-.combat-table-scroll{margin-top:5px;scrollbar-color:#53647a #111a24;scrollbar-width:thin}
-.visual-table{border-spacing:0 7px;min-width:565px;table-layout:auto;font-size:13px}
-.visual-table thead th{color:#b6c6d8;font-size:10px;letter-spacing:.085em;padding:10px 8px 5px;font-weight:700;line-height:1.35}
-.visual-table tbody th,.visual-table tbody td{background:#14202d;border-top-color:#344556;border-bottom-color:#344556;padding:12px 8px;vertical-align:middle}
-.visual-table tbody th:first-child{border-left:3px solid #64788f;border-radius:12px 0 0 12px}
-.visual-table tbody th[data-role="Inimigo"]{border-left-color:#b97878}
-.visual-table tbody th[data-role="Jogador"]{border-left-color:#7ca6db}
-.visual-table tbody th[data-role="Aliado"]{border-left-color:#70b6a0}
-.visual-table tbody td:last-child{border-right-color:#344556;border-radius:0 12px 12px 0}
-.visual-table tbody tr.current th,.visual-table tbody tr.current td{background:linear-gradient(180deg,#30302e,#252a30);border-top-color:#b68b4d;border-bottom-color:#b68b4d}
-.visual-table tbody tr.current th:first-child,.visual-table tbody tr.current td:last-child{border-color:#e7bb75}
-.visual-table .combat-table-name{width:25%;min-width:114px}
-.visual-table .table-name{position:relative;display:block;padding:1px 0 2px 34px;min-height:30px;font-size:14px;font-weight:730;letter-spacing:-.015em}
-.visual-table .table-name::before{content:attr(data-initial);position:absolute;left:0;top:1px;display:grid;place-items:center;width:27px;height:29px;background:#24364a;border:1px solid #4d6684;color:#c5d9f2;border-radius:8px;font-size:15px;line-height:1;font-weight:700}
-.visual-table [data-role="Inimigo"] .table-name::before{background:#3a2931;border-color:#80535a;color:#f3b8b8}
-.visual-table [data-role="Aliado"] .table-name::before{background:#213a37;border-color:#457d70;color:#a8dcc9}
-.visual-table [data-role="Neutro"] .table-name::before{background:#2b3440;border-color:#586575;color:#c4cdd8}
-.visual-table .table-name::after{font-size:11px;opacity:.8}
-.visual-table .table-role{padding-left:34px;line-height:1.25;letter-spacing:.015em}
-.table-states{margin-top:7px;gap:4px}
-.table-state{border:none;background:#253445;color:#b7c7d9;padding:3px 6px;border-radius:4px;font-size:10px}
-.table-state.active{background:#4c3923;color:#ffdc9d}.table-state.defeated{background:#422c34;color:#ffb6b6}
-.table-state.active::before{content:'●';font-size:8px;margin-right:4px}
-.visual-table .init-number{background:linear-gradient(145deg,#473624,#302a23);color:#ffda96;border-color:#81643c;border-radius:9px;font-size:25px;min-width:43px;min-height:43px;box-shadow:inset 0 1px #ffffff0d}
-.visual-table .max-number{color:#c7d2e0;font-size:22px;font-weight:650}
-.visual-table .table-hp{min-width:84px}.visual-table .hp-number{font-size:27px;letter-spacing:-.045em;line-height:1}
-.visual-table .table-life{height:7px;margin-top:7px;background:#304153}
-.visual-table .table-life::-webkit-progress-bar{background:#304153}
-.visual-table .hp-percent{font-size:10px;margin-top:4px;color:#b4c2d1;font-variant-numeric:tabular-nums}
-.visual-table .table-temp{display:inline-block;padding:2px 5px;border-radius:5px;background:#243951;color:#b8d5ff}
-.visual-table .table-attacks{width:43%;min-width:182px}
-.visual-table .visual-weapon{background:#101a26;border:1px solid #34465a;border-radius:8px;padding:7px 8px;box-shadow:inset 2px 0 #667e99}
-.visual-table .visual-weapon[data-kind="melee"]{box-shadow:inset 2px 0 #b98c57}
-.visual-table .visual-weapon[data-kind="ranged"]{box-shadow:inset 2px 0 #7ca8ce}
-.visual-table .visual-weapon+.visual-weapon{margin-top:5px;padding-top:7px}
-.visual-table .weapon-heading{gap:2px 5px;margin-bottom:7px;align-items:center}
-.visual-table .weapon-heading>strong{font-size:13px;color:#eaf0f8;font-weight:700;line-height:1.2}
-.visual-table .weapon-kind{color:#a8b9cb;font-size:10px!important;background:#233245;padding:2px 5px;border-radius:4px}
-.visual-table .weapon-values{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:flex-start}
-.visual-table .weapon-metric{background:none;padding:0;border-radius:0;min-width:0;flex:1 1 55px}
-.visual-table .weapon-metric.attack{flex:0 0 42px}
-.visual-table .weapon-metric small{font-size:9px!important;color:#adbed1;line-height:1.4;letter-spacing:.055em}
-.visual-table .weapon-metric strong{line-height:1.3;font-size:12px;font-weight:650}
-.visual-table .weapon-metric.attack strong{font-size:19px;letter-spacing:-.03em;color:#ffda96}
-.visual-table .weapon-metric.damage strong{color:#f3b9a7}
-.visual-table .weapon-metric.range strong{color:#bcd2e9}
-.panel-empty{text-align:center;border:1px dashed #46586c;border-radius:12px;padding:28px 14px;color:#c5d3e1;margin:8px 0}
-.panel-empty strong{font-size:16px;color:#f4bf70}.panel-empty p{max-width:300px;margin:6px auto 0;font-size:13px}
-@media(min-width:1121px){.dashboard{grid-template-columns:minmax(210px,.72fr) minmax(0,3fr) minmax(175px,.62fr);gap:12px}}
-@media(max-width:740px){.dashboard>section:nth-child(2){padding:12px}.visual-table tbody th,.visual-table tbody td{padding:9px 6px}.visual-table .table-name{min-height:44px}.visual-table .table-attacks{min-width:175px}}
+@media(min-width:1300px){.dashboard{grid-template-columns:minmax(210px,.72fr) minmax(0,3fr) minmax(175px,.62fr);gap:12px}}
+@media(min-width:741px) and (max-width:1299px){.dashboard{grid-template-columns:minmax(185px,.75fr) minmax(0,3fr);gap:12px}.dashboard>aside{grid-column:1/-1;position:static;max-height:none}}
+@media(max-width:740px){.dashboard>section:nth-child(2){padding:10px}.tactical-table tbody th,.tactical-table tbody td{padding:9px 8px}.table-name{min-height:44px}}
