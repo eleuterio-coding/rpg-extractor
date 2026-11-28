@@ -1,10 +1,10 @@
 import { E } from './engine.js';
-export const S=(function schemas(E){
- const PROFILE='dnd2024-manual';const check=(v,t)=>{if(!v)throw Error(t)};
- const state=s=>{check(s?.version===2,'Versão de estado incompatível.');return E.validate(s)};
- function fresh(legacy=null){return {schemaVersion:1,ruleset:PROFILE,revision:0,combat:legacy?E.validate(legacy):E.fresh(),history:[],view:'expanded'}}
+export const S=(function schema(E){
+ const PROFILE='dnd2024-manual',check=(v,t)=>{if(!v)throw Error(t)};
+ function fresh(legacy=null){return {schemaVersion:2,ruleset:PROFILE,revision:0,combat:legacy?E.validate(legacy):E.fresh(),history:[],kinds:[],view:'expanded'}}
  function migrate(raw){if(raw===null)return fresh();let p;try{p=JSON.parse(raw)}catch{throw Error('Dados antigos ilegíveis. Original preservado.')}check(p&&[1,2].includes(p.version),'Versão antiga incompatível.');return fresh(p)}
- function validate(d){check(d?.schemaVersion===1&&d.ruleset===PROFILE,'Schema ou perfil incompatível.');check(Number.isSafeInteger(d.revision)&&d.revision>=0,'Revisão inválida.');check(['panel','expanded'].includes(d.view),'Layout inválido.');check(Array.isArray(d.history)&&d.history.length<=50,'Histórico inválido.');return {schemaVersion:1,ruleset:PROFILE,revision:d.revision,combat:state(d.combat),history:d.history.map(state),view:d.view}}
- function change(d,a){d=validate(d);check(d.revision<Number.MAX_SAFE_INTEGER,'Limite de revisões.');if(a.type==='view'){check(['panel','expanded'].includes(a.view),'Modo inválido.');d.view=a.view}else if(a.type==='undo'){check(d.history.length,'Nada para desfazer.');d.combat=d.history.pop()}else{const n=state(E.apply(d.combat,a));d.history.push(d.combat);if(d.history.length>50)d.history.shift();d.combat=n}d.revision++;return validate(d)}
- return {fresh,migrate,validate,change}
+ function validate(d){check(d&&[1,2].includes(d.schemaVersion)&&d.ruleset===PROFILE,'Schema ou perfil incompatível.');check(Number.isSafeInteger(d.revision)&&d.revision>=0,'Revisão inválida.');check(['panel','expanded'].includes(d.view),'Layout inválido.');check(Array.isArray(d.history)&&d.history.length<=50,'Histórico inválido.');const legacy=d.schemaVersion===1,kinds=legacy?d.history.map(()=> 'legacy'):d.kinds;check(Array.isArray(kinds)&&kinds.length===d.history.length&&kinds.every(k=>typeof k==='string'&&k.length<=30),'Histórico de ações inválido.');const state=s=>{check(s?.version===(legacy?2:3),'Versão de estado incompatível.');return E.validate(s)};return {schemaVersion:2,ruleset:PROFILE,revision:d.revision,combat:state(d.combat),history:d.history.map(state),kinds:[...kinds],view:d.view}}
+ function upgrade(d){const n=validate(d);if(d.schemaVersion===1){check(n.revision<Number.MAX_SAFE_INTEGER,'Limite de revisões.');n.revision++}return n}
+ function change(d,a){d=validate(d);check(d.revision<Number.MAX_SAFE_INTEGER,'Limite de revisões.');if(a.type==='view'){check(['panel','expanded'].includes(a.view),'Modo inválido.');d.view=a.view}else if(a.type==='undo'){check(d.history.length,'Nada para desfazer.');d.combat=d.history.pop();d.kinds.pop()}else if(a.type==='previous'){const i=d.kinds.lastIndexOf('next');check(i>=0,'Não há turno anterior registrado.');d.combat=d.history[i];d.history=d.history.slice(0,i);d.kinds=d.kinds.slice(0,i)}else{const n=E.apply(d.combat,a);d.history.push(d.combat);d.kinds.push(a.type);if(d.history.length>50){d.history.shift();d.kinds.shift()}d.combat=n}d.revision++;return validate(d)}
+ return {fresh,migrate,validate,upgrade,change}
 })(E);
