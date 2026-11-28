@@ -43,3 +43,7 @@ No modo Painel, a coluna central exibe tabela com todos os combatentes na ordem 
 ## Alpha 2.8 — painel visual
 
 Mantém as cinco colunas e fichas recolhidas. Iniciativa em bloco destacado, PV máximos e atuais em números grandes e barra proporcional; cores indicam faixas de PV (acima de 50%, até 50%, até 25%, zero), apenas referência visual, sem efeitos mecânicos. Ataques separados em blocos por arma com nome, tipo, bônus, dano e alcance. Turno atual e estados sinalizados em texto. Tabela com rolagem horizontal em telas estreitas. Testes: 64/64 interações simuladas executadas; sem alteração do motor ou banco. Navegador real não executado.
+
+## Alpha 2.9 — refinamento visual
+
+Tabela preservada com acabamento escuro azul-dourado, monogramas por combatente, acentos de categoria, turno destacado, percentual e barra de PV, cartões compactos por arma e estado vazio. Coluna central ampliada em desktop; rolagem horizontal em telas estreitas. Sem dependências externas ou imagens remotas. Nenhuma alteração no motor, banco ou regras. Testes: 69/69 interações simuladas aprovadas; aparência no navegador real não verificada.

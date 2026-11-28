@@ -65,3 +65,59 @@ dialog{width:min(1000px,calc(100% - 24px))}.editor-columns{display:grid;grid-tem
 .weapon-metric{border-radius:5px;background:#111a24;padding:4px 6px;overflow-wrap:anywhere}.weapon-metric small{font-size:10px!important;letter-spacing:.03em;text-transform:uppercase}.weapon-metric strong{font-size:12px;display:block;line-height:1.35}.weapon-metric.attack strong{color:var(--gold);font-size:18px}.weapon-metric.damage strong{color:#ffb3ac}.weapon-metric.range{grid-column:1/-1}
 @media(min-width:1360px){.weapon-values{grid-template-columns:minmax(45px,.6fr) minmax(80px,1.5fr) minmax(65px,1fr)}.weapon-metric.range{grid-column:auto}}
 @media(max-width:740px){.visual-table tbody th,.visual-table tbody td{padding:8px 5px}.visual-table .table-name{min-height:44px}}
+
+/* Alpha 2.9: mesa de batalha — hierarquia de leitura, acabamento e densidade. */
+.dashboard>section:nth-child(2){background:linear-gradient(145deg,#202c3a 0,#18232f 180px,#18232f 100%);border-color:#3d4d60;box-shadow:0 12px 30px #080e1738;padding:16px}
+.dashboard>section:nth-child(2)>.controls{gap:5px;padding-bottom:12px;border-bottom:1px solid #39495a}
+.dashboard>section:nth-child(2)>.controls h2{margin:0 auto 0 0;letter-spacing:-.025em;font-size:20px}
+.dashboard>section:nth-child(2)>.controls button{font-size:12px;min-height:34px;padding:6px 12px;border-radius:7px}
+.combat-table-scroll{margin-top:5px;scrollbar-color:#53647a #111a24;scrollbar-width:thin}
+.visual-table{border-spacing:0 7px;min-width:565px;table-layout:auto;font-size:13px}
+.visual-table thead th{color:#b6c6d8;font-size:10px;letter-spacing:.085em;padding:10px 8px 5px;font-weight:700;line-height:1.35}
+.visual-table tbody th,.visual-table tbody td{background:#14202d;border-top-color:#344556;border-bottom-color:#344556;padding:12px 8px;vertical-align:middle}
+.visual-table tbody th:first-child{border-left:3px solid #64788f;border-radius:12px 0 0 12px}
+.visual-table tbody th[data-role="Inimigo"]{border-left-color:#b97878}
+.visual-table tbody th[data-role="Jogador"]{border-left-color:#7ca6db}
+.visual-table tbody th[data-role="Aliado"]{border-left-color:#70b6a0}
+.visual-table tbody td:last-child{border-right-color:#344556;border-radius:0 12px 12px 0}
+.visual-table tbody tr.current th,.visual-table tbody tr.current td{background:linear-gradient(180deg,#30302e,#252a30);border-top-color:#b68b4d;border-bottom-color:#b68b4d}
+.visual-table tbody tr.current th:first-child,.visual-table tbody tr.current td:last-child{border-color:#e7bb75}
+.visual-table .combat-table-name{width:25%;min-width:114px}
+.visual-table .table-name{position:relative;display:block;padding:1px 0 2px 34px;min-height:30px;font-size:14px;font-weight:730;letter-spacing:-.015em}
+.visual-table .table-name::before{content:attr(data-initial);position:absolute;left:0;top:1px;display:grid;place-items:center;width:27px;height:29px;background:#24364a;border:1px solid #4d6684;color:#c5d9f2;border-radius:8px;font-size:15px;line-height:1;font-weight:700}
+.visual-table [data-role="Inimigo"] .table-name::before{background:#3a2931;border-color:#80535a;color:#f3b8b8}
+.visual-table [data-role="Aliado"] .table-name::before{background:#213a37;border-color:#457d70;color:#a8dcc9}
+.visual-table [data-role="Neutro"] .table-name::before{background:#2b3440;border-color:#586575;color:#c4cdd8}
+.visual-table .table-name::after{font-size:11px;opacity:.8}
+.visual-table .table-role{padding-left:34px;line-height:1.25;letter-spacing:.015em}
+.table-states{margin-top:7px;gap:4px}
+.table-state{border:none;background:#253445;color:#b7c7d9;padding:3px 6px;border-radius:4px;font-size:10px}
+.table-state.active{background:#4c3923;color:#ffdc9d}.table-state.defeated{background:#422c34;color:#ffb6b6}
+.table-state.active::before{content:'●';font-size:8px;margin-right:4px}
+.visual-table .init-number{background:linear-gradient(145deg,#473624,#302a23);color:#ffda96;border-color:#81643c;border-radius:9px;font-size:25px;min-width:43px;min-height:43px;box-shadow:inset 0 1px #ffffff0d}
+.visual-table .max-number{color:#c7d2e0;font-size:22px;font-weight:650}
+.visual-table .table-hp{min-width:84px}.visual-table .hp-number{font-size:27px;letter-spacing:-.045em;line-height:1}
+.visual-table .table-life{height:7px;margin-top:7px;background:#304153}
+.visual-table .table-life::-webkit-progress-bar{background:#304153}
+.visual-table .hp-percent{font-size:10px;margin-top:4px;color:#b4c2d1;font-variant-numeric:tabular-nums}
+.visual-table .table-temp{display:inline-block;padding:2px 5px;border-radius:5px;background:#243951;color:#b8d5ff}
+.visual-table .table-attacks{width:43%;min-width:182px}
+.visual-table .visual-weapon{background:#101a26;border:1px solid #34465a;border-radius:8px;padding:7px 8px;box-shadow:inset 2px 0 #667e99}
+.visual-table .visual-weapon[data-kind="melee"]{box-shadow:inset 2px 0 #b98c57}
+.visual-table .visual-weapon[data-kind="ranged"]{box-shadow:inset 2px 0 #7ca8ce}
+.visual-table .visual-weapon+.visual-weapon{margin-top:5px;padding-top:7px}
+.visual-table .weapon-heading{gap:2px 5px;margin-bottom:7px;align-items:center}
+.visual-table .weapon-heading>strong{font-size:13px;color:#eaf0f8;font-weight:700;line-height:1.2}
+.visual-table .weapon-kind{color:#a8b9cb;font-size:10px!important;background:#233245;padding:2px 5px;border-radius:4px}
+.visual-table .weapon-values{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:flex-start}
+.visual-table .weapon-metric{background:none;padding:0;border-radius:0;min-width:0;flex:1 1 55px}
+.visual-table .weapon-metric.attack{flex:0 0 42px}
+.visual-table .weapon-metric small{font-size:9px!important;color:#adbed1;line-height:1.4;letter-spacing:.055em}
+.visual-table .weapon-metric strong{line-height:1.3;font-size:12px;font-weight:650}
+.visual-table .weapon-metric.attack strong{font-size:19px;letter-spacing:-.03em;color:#ffda96}
+.visual-table .weapon-metric.damage strong{color:#f3b9a7}
+.visual-table .weapon-metric.range strong{color:#bcd2e9}
+.panel-empty{text-align:center;border:1px dashed #46586c;border-radius:12px;padding:28px 14px;color:#c5d3e1;margin:8px 0}
+.panel-empty strong{font-size:16px;color:#f4bf70}.panel-empty p{max-width:300px;margin:6px auto 0;font-size:13px}
+@media(min-width:1121px){.dashboard{grid-template-columns:minmax(210px,.72fr) minmax(0,3fr) minmax(175px,.62fr);gap:12px}}
+@media(max-width:740px){.dashboard>section:nth-child(2){padding:12px}.visual-table tbody th,.visual-table tbody td{padding:9px 6px}.visual-table .table-name{min-height:44px}.visual-table .table-attacks{min-width:175px}}
