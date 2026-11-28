@@ -51,10 +51,23 @@ def extract_records(pdf):
     records=[record("ability-modifiers",[field("title","Ability Modifiers","playing",6,"Ability Modifiers")]+[field(f"score-{i}",a[i],"playing",6,"Ability Modifiers") for i in range(1,31)]),
              record("character-advancement",[field("title","Character Advancement","creation",23,"Character Advancement")]+[field(f"xp-{i}",b[i][0],"creation",23,"Character Advancement") for i in range(1,21)]+[field(f"proficiency-{i}",b[i][1],"creation",23,"Character Advancement") for i in range(1,21)])]
     return {"contract":"hub-srd-candidate/0.1","source":{k:SOURCE[k] for k in ("id","version","publication","system","edition","sha256","license")},"status":"candidate","importAllowed":False,"records":records}
+def parse_xml(raw):
+    # XML 1.0 cannot represent certain PDF-extracted control codepoints.
+    # Preserve original bytes' hash and expose substitutions; no silent repair.
+    decoded=raw.decode("utf-8",errors="strict")
+    invalid=r"[^\x09\x0a\x0d\x20-\uD7FF\uE000-\uFFFD\U00010000-\U0010FFFF]"
+    clean,n=re.subn(invalid,"\ufffd",decoded)
+    try:
+        return ET.fromstring(clean),n,sha(raw)
+    except ET.ParseError as exc:
+        row,col=exc.position
+        lines=clean.split("\n")
+        cp=ord(lines[row-1][col]) if row<=len(lines) and col<len(lines[row-1]) else None
+        raise ValueError(f"XML parse failure line={row} col={col} codepoint={cp} replacements={n}") from exc
 def inventory(pdf):
     # Poppler text geometry, not semantic or visual review. Preserve all emitted words.
     raw=subprocess.check_output(["pdftotext","-bbox-layout","-enc","UTF-8",str(pdf),"-"],timeout=120)
-    root=ET.fromstring(raw)
+    root,repairs,raw_hash=parse_xml(raw)
     pages=root.findall(".//{*}page")
     if len(pages)!=SOURCE["pages"]: raise ValueError("page coverage mismatch")
     result=[]
@@ -68,18 +81,18 @@ def inventory(pdf):
                 if words: lines.append(words)
             if lines: blocks.append({"id":f"p{i:03}-b{len(blocks)+1:04}","lines":lines})
         result.append({"page":i,"section":section,"width":p.attrib["width"],"height":p.attrib["height"],"blocks":blocks,"visualReview":"pending","semanticReview":"pending"})
-    return result
+    return result,repairs,raw_hash
 def export(pdf,out):
     source_bytes(pdf)
-    pages=inventory(pdf); package=extract_records(pdf)
-    manifest={"format":"rpg-extractor-srd-diagnostic/0.1","sourceSha256":SOURCE["sha256"],"importAllowed":False,"homologated":False,"inventoryStatus":"text-geometry-only","visualReview":"pending","semanticReview":"pending","attribution":SOURCE["attribution"],"changes":"Structured adaptation; raw PDF text geometry and two selected tables.","unreviewedScope":"All content outside the two tables and all visual layout completeness remain pending."}
+    pages,repairs,raw_hash=inventory(pdf); package=extract_records(pdf)
+    manifest={"format":"rpg-extractor-srd-diagnostic/0.1","sourceSha256":SOURCE["sha256"],"importAllowed":False,"homologated":False,"inventoryStatus":"text-geometry-only","visualReview":"pending","semanticReview":"pending","attribution":SOURCE["attribution"],"xmlReplacementCount":repairs,"rawBboxSha256":raw_hash,"changes":"Structured adaptation; raw PDF text geometry and two selected tables.","unreviewedScope":"All content outside the two tables and all visual layout completeness remain pending."}
     files={"candidate.json":canonical(package),"inventory.jsonl":b"".join(canonical(p)+b"\n" for p in pages),"diagnostic.json":canonical(manifest)}
     files["sha256.json"]=canonical({k:sha(v) for k,v in files.items()})
     out=Path(out)
     with zipfile.ZipFile(out,"x",compression=zipfile.ZIP_STORED) as z:
         for k,v in sorted(files.items()):
             info=zipfile.ZipInfo(k,date_time=(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_STORED;z.writestr(info,v)
-    counts={"pages":len(pages),"blocks":sum(len(p["blocks"]) for p in pages),"lines":sum(len(b["lines"]) for p in pages for b in p["blocks"]),"words":sum(len(l) for p in pages for b in p["blocks"] for l in b["lines"]),"emptyPages":sum(not p["blocks"] for p in pages),"records":len(package["records"]),"fields":sum(len(r["fields"]) for r in package["records"]),"zipSha256":sha(out.read_bytes()),"importAllowed":False}
+    counts={"pages":len(pages),"blocks":sum(len(p["blocks"]) for p in pages),"lines":sum(len(b["lines"]) for p in pages for b in p["blocks"]),"words":sum(len(l) for p in pages for b in p["blocks"] for l in b["lines"]),"emptyPages":sum(not p["blocks"] for p in pages),"xmlReplacementCount":repairs,"records":len(package["records"]),"fields":sum(len(r["fields"]) for r in package["records"]),"zipSha256":sha(out.read_bytes()),"importAllowed":False}
     print(json.dumps(counts,sort_keys=True));return counts
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("pdf",type=Path);p.add_argument("out",type=Path);a=p.parse_args();export(a.pdf,a.out)
