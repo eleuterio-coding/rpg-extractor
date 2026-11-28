@@ -46,7 +46,7 @@ def progression(pages,name,p,cols):
     for level in range(1,21):
         req(ls[pos]==str(level) and re.fullmatch(r"\+[2-6]",ls[pos+1]),"level "+name+str(level))
         if level<20:
-            end=next(i for i in range(pos+3,len(ls)-1) if ls[i]==str(level+1) and re.fullmatch(r"\+[2-6]",ls[i+1]))
+            end=next(i for i in range(pos+3,len(ls)-1) if ls[i]==str(level+1) and re.fullmatch(r"\+[2-6]",ls[i+1]) and abs(pages[p]["lines"][i]["bbox"][0]-pages[p]["lines"][start]["bbox"][0])<10)
         else:end=len(ls)
         tail=ls[end-len(cols):end];features=ls[pos+2:end-len(cols)]
         req(bool(features) and all(re.fullmatch(r"(?:-|\+?\d+|[dD]\d+|\d+d\d+|\+\d+ ft\.)",x) for x in tail),"table cells "+name+str(level))
