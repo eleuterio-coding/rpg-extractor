@@ -27,3 +27,7 @@ Campo combinado substituído por seleção de tamanho D&D; tamanho reconhecível
 ## Alpha 2.4 — inicialização e atributos
 
 Bundle único versionado, gerado dos módulos com npm run build, evita mistura de módulos em cache. Inicialização mostra falhas e oferece recarga; banco e schemas mantidos. MOD é somente leitura, atualizado em input/change com sinal explícito; salvaguarda manual mantida. Testes: 150 regressões e 30 interações simuladas com DOM e persistência em memória (motor/schema reais). Bundle verificado por sintaxe. Navegador físico e IndexedDB real não executados; causa exata do problema relatado não reproduzida no ambiente simulado.
+
+## Alpha 2.5 — tipo de ataque e bônus
+
+Armas: corpo a corpo (FOR), à distância (DES). Bônus base calculado por atributo, editável como total com ajuste adicional preservado ao alterar atributo; apagar o total restaura o base. Ao mudar tipo, ajuste volta a zero. Armas legadas sem tipo preservam bônus original até classificação manual. Sem proficiência presumida, sem rolagens. Testes: 27/27 verificações aprovadas de armas, 34/34 interações simuladas. Navegador real não executado.
