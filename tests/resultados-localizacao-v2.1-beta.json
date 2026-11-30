@@ -1,5 +1,5 @@
 {
-  "passed": 38,
+  "passed": 46,
   "tests": [
     "grid 5ft",
     "grid 150ft",
@@ -38,11 +38,19 @@
     "unknown structured not converted",
     "PF text",
     "PF rule elements untouched",
-    "PF glossary"
+    "PF glossary",
+    "range both endpoints",
+    "range to",
+    "imperial translated",
+    "imperial singular",
+    "imperial range",
+    "original metric range",
+    "context placeholder roundtrip",
+    "marker failure uses safe fallback"
   ],
   "provider": "mock; no real browser model executed",
-  "baseCommit": "370887ed4f7ee5e5f398debf5e60e52485f11ca1",
-  "release": "2.1.0-beta.1",
+  "baseCommit": "c65d7b32bbbabd92ed8df0a6ad6eab14dd3d2aac",
+  "release": "2.1.0-beta.2",
   "limits": [
     "Provider mock",
     "No real browser download or model",
