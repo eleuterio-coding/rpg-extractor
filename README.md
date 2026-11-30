@@ -124,3 +124,5 @@ Camada aditiva `localizacao/` em ambos os adaptadores. Os arquivos normativos, v
 Beta 2: intervalos de medidas preservados nos dois extremos; rótulos imperiais em português; tradução contextual com marcadores protegidos e fallback segmentado. Cache isolado por versão.
 
 Beta 3: visões consultivas JSONL (`localizacao/visoes/`) no mesmo formato de registros, com rótulos de referência traduzidos quando o formato é conhecido; opção bilíngue inclui `dataOriginal`. Os números estruturados ficam originais na visão; o índice de medidas contém seus valores convertidos. Frações e números mistos são reconhecidos. Os registros canônicos não são modificados.
+
+A exportação sem localização mantém o nome `-v2.0-nao-homologado.zip`; exportações localizadas têm sufixo `-v2.1-beta-pt-br`, `-v2.1-beta-bilingue` ou `-v2.1-beta-original`, acrescido de `-metrico` quando selecionado. Consulte [a regressão da beta](tests/regressao-localizacao-v2.1-beta.json). A certificação de localização permanece pendente de testes reais em navegador.
