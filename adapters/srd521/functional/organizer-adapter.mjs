@@ -12,3 +12,11 @@ export function addExperimentalCharacter(state,input,combat,houseNotes=[]){
  const next=S.change(state,{type:'add',unit});
  return {state:next,snapshot:s,unitId:next.combat.units.at(-1).id,importAllowed:false};
 }
+
+// Use this boundary for the experimental session. All effects/damage rolls are adjudicated externally.
+// Do not mutate the raw engine state or use legacy editor routes for the experimental snapshot.
+export function changeExperimentalCombat(state,action){
+ if(!action||!['start','next','end','damage','undo'].includes(action.type))throw Error('experimental action blocked: regenerate the snapshot or adjudicate manually');
+ if(action.type==='damage'&&(!Number.isSafeInteger(action.amount)||action.amount<1||action.amount>999999))throw Error('manual damage amount required');
+ return S.change(state,action);
+}
