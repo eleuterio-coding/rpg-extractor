@@ -1,0 +1,17 @@
+name: SRD functional experimental
+on:
+  push:
+    branches: [dev/srd-5.2.1]
+    paths: ['adapters/srd521/functional/**', '.github/workflows/srd-functional.yml']
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: node --test adapters/srd521/functional/*.test.mjs
+      - run: node organizador-combate/tests/engine.test.js && node organizador-combate/tests/abilities.test.js && node organizador-combate/tests/weapons.test.js && node organizador-combate/tests/sizes.test.js
