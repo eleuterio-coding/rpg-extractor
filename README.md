@@ -1,3 +1,5 @@
+> **Escopo atual: somente D&D/5etools.** O extrator Pathfinder foi descontinuado e sua página, interface, adaptador e schema exclusivo foram removidos da distribuição ativa. As referências a PF2e abaixo são históricas. Contratos, schemas compartilhados e fixtures antigos continuam disponíveis exclusivamente para compatibilidade e regressão do protocolo; nenhum adaptador PF2e é registrado ou publicado. Para reproduzir exportações PF2e antigas, utilize a revisão `e915a5c15d7d7beaadda57f97396a9390d3b9c1e`. A localização D&D permanece em beta, sem homologação linguística integral.
+
 # RPG Extractor 1.7
 
 Aplicação independente e autocontida em `index.html`, preparada para GitHub Pages. Configuração inicial: XPHB, repositório público 5etools-mirror-3/5etools-src, branch main.

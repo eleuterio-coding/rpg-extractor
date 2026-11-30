@@ -4,10 +4,10 @@ const base=path.resolve(__dirname,'..'),dir=process.argv[2];
 if(!dir)throw Error('Use python tests/aceitacao_v2.py PACKAGE.zip');
 globalThis.crypto=require('node:crypto').webcrypto;
 const exists=p=>fs.existsSync(path.join(dir,p)),j=p=>JSON.parse(fs.readFileSync(path.join(dir,p),'utf8')),l=p=>fs.readFileSync(path.join(dir,p),'utf8').split(/\r?\n/).filter(x=>x.trim()).map(x=>JSON.parse(x)),opt=(p,fallback)=>exists(p)?j(p):fallback;
-const manifest=j('manifesto.json'),dnd=exists('testes/casos.jsonl'),profile=dnd?'dnd':'pf2e',adapter=dnd?'dnd5e':'pf2e';
+const manifest=j('manifesto.json'),dnd=exists('testes/casos.jsonl');if(!dnd)throw Error('Adaptador Pathfinder retirado; para auditoria histórica utilize a revisão e915a5c15d7d7beaadda57f97396a9390d3b9c1e.');const profile='dnd',adapter='dnd5e';
 for(const f of ['multi-core.js','adapters/'+adapter+'.js','homologation.js','rc1.js','rc2.js','rc3.js','rc4.js','release-integrity.js'])require(path.join(base,f));
 const {RPGMulti:U,RPGHomolog:H,RPGRC1:R1,RPGRC2:R2,RPGRC3:R3,RPGRC4:R4,RPGRelease19:Release}=globalThis;
-const html=fs.readFileSync(path.join(base,dnd?'index.html':'pf2e.html'),'utf8'),core=dnd?html.match(/<script id="rpgCore">([\s\S]*?)<\/script>/)[1]:null,E=dnd?new Function('module',core+'\nreturn module.exports;')({exports:{}}):null;
+const html=fs.readFileSync(path.join(base,'index.html'),'utf8'),core=dnd?html.match(/<script id="rpgCore">([\s\S]*?)<\/script>/)[1]:null,E=dnd?new Function('module',core+'\nreturn module.exports;')({exports:{}}):null;
 const eq=U.same,fail=m=>{throw Error(m)},check=(ok,m)=>{if(!ok)fail(m)},compare=(name,a,b)=>{if(!eq(a,b))fail(name+' differs');return Array.isArray(a)?a.length:1};
 const normalized=x=>x&&x.error?{error:true}:x;
 (async()=>{
@@ -25,9 +25,6 @@ const normalized=x=>x&&x.error?{error:true}:x;
   check(suite.report.counts.failed===0&&suite.report.counts.notExecuted===0,'1.7 not approved');
   legacy={E,components:engine.components,profiles:engine.profiles,cases:suite.cases,semantic:semantic.expressions,report:suite.report};
   rows=H.dndRows(records,dependencies,files,source);refs=[...inspection.relations,...inspection.dependencyRelations];units=j('auditoria/reconciliacao-documental.json').units;
- }else{
-  const files=new Map(manifest.files.map(x=>[x.path,x.sha])),native=l('registros-nativos.jsonl').map(x=>{const local=JSON.parse(x.id).at(-1),p=local.slice(0,local.lastIndexOf('#'));return {path:p,sha:files.get(p),data:x.data};});
-  rows=H.pfRows(native,manifest.selection);
  }
  const components=new Map(pack.components.map(x=>[x.id,x]));
  function replay(t,c,fn){let actual;try{actual=fn(c,t.input);}catch{actual={error:true};}check((t.status==='aprovado'||t.passed===true)&&eq(normalized(actual),normalized(t.expected))&&eq(normalized(t.actual),normalized(actual)),'case divergent: '+(t.id||t.componentId||t.component));}
