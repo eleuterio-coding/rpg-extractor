@@ -1,5 +1,5 @@
 {
-  "passed": 46,
+  "passed": 56,
   "tests": [
     "grid 5ft",
     "grid 150ft",
@@ -46,11 +46,21 @@
     "imperial range",
     "original metric range",
     "context placeholder roundtrip",
-    "marker failure uses safe fallback"
+    "marker failure uses safe fallback",
+    "fraction weight",
+    "unicode mixed fraction",
+    "mixed fraction",
+    "grouped decimal",
+    "book display anchor not translated",
+    "bilingual view",
+    "view reference preserves target",
+    "view structured originals retained",
+    "PT view no duplicated original",
+    "view original untouched"
   ],
   "provider": "mock; no real browser model executed",
-  "baseCommit": "c65d7b32bbbabd92ed8df0a6ad6eab14dd3d2aac",
-  "release": "2.1.0-beta.2",
+  "baseCommit": "8b090949c2bc3c93c24ceceb75e470b28203300b",
+  "release": "2.1.0-beta.3",
   "limits": [
     "Provider mock",
     "No real browser download or model",
