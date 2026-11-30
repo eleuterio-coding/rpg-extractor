@@ -1,3 +1,9 @@
+# RPG Extractor — escopo vigente
+
+[Política obrigatória: livros fornecidos pelo usuário](SOURCE-SCOPE.md). O motor legado descrito abaixo permanece apenas diagnóstico estrutural histórico; não é fonte normativa, e não autoriza extração operacional por espelho. Não utilizar SRD. Importação bloqueada.
+
+---
+
 # RPG Extractor 1.7
 
 Aplicação independente e autocontida em `index.html`, preparada para GitHub Pages. Configuração inicial: XPHB, repositório público 5etools-mirror-3/5etools-src, branch main.
