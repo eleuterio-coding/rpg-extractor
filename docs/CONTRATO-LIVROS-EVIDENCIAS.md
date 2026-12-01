@@ -14,3 +14,6 @@ Validação final da Etapa 4 no Hub: 21/21 testes estruturais, 6/6 Chromium em d
 
 ## Etapa 6 — Regras da Casa
 [Integração consultiva no Hub](REGRAS-CASA-EXPERIMENTAIS-EVIDENCIAS.md): 40/40 estruturais, 12/12 Chromium, regressão 105/105. Contrato preservado, conteúdo real bloqueado. Checkpoint sincronizado.
+
+## Etapa 7 — Auditoria
+[Relatório consolidado](PRONTIDAO-LIVROS.md), contrato e checkpoints conferidos. Operação real bloqueada; nenhum gate encerrado. Sem publicação.
