@@ -116,9 +116,60 @@
   "model": "Xenova/opus-mt-en-ROMANCE",
   "modelRevision": "9d2ba69ac80c8e8453c3d9a1e2323a0e7b8ca3cd",
   "library": "3.8.1",
-  "status": "candidate",
+  "status": "passed_in_tested_scope",
   "limitations": [
     "Real inference not executed: no outbound network in local execution environment",
     "Firefox not installed in execution environment"
+  ],
+  "candidate": "312bdfb35b7acadd290f546975b9116e97768a13",
+  "regression": {
+    "generic": {
+      "total": 78,
+      "passed": 78,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "rc3": {
+      "passed": 24,
+      "total": 24
+    },
+    "rc4": {
+      "passed": 22,
+      "total": 22
+    },
+    "scriptSRI": 12,
+    "workerAndUI": {
+      "passed": 14,
+      "tests": [
+        "unprepared translation blocked",
+        "model initialization smoke test",
+        "model pinned and CPU q8",
+        "cache and single thread",
+        "language prefix sent to local pipeline",
+        "translation response",
+        "long input split safely",
+        "oversize input rejected",
+        "no safe split rejected",
+        "empty model result rejected",
+        "original export unchanged",
+        "Firefox UI auto selection",
+        "Firefox UI exports translated package",
+        "changing engine invalidates readiness"
+      ],
+      "scope": "Actual worker logic with substituted external ML module, mock browser APIs"
+    }
+  },
+  "legacyCoreUnchanged": true,
+  "organizerUnchanged": true,
+  "importStillBlocked": true,
+  "changedFiles": [
+    "README.md",
+    "index.html",
+    "localization-ui.js",
+    "localization.js",
+    "tests/regressao-localizacao-beta6.json",
+    "tests/translation-providers.cjs",
+    "translation-providers.js",
+    "translation-worker.mjs"
   ]
 }
