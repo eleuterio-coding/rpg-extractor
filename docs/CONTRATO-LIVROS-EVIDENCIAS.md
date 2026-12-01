@@ -20,3 +20,6 @@ Validação final da Etapa 4 no Hub: 21/21 testes estruturais, 6/6 Chromium em d
 
 ## Etapa 7 — avanço técnico isolado
 [OPERACAO-LIVROS-EVIDENCIAS.md](OPERACAO-LIVROS-EVIDENCIAS.md): catálogo unificado, serviço persistente por contexto, 80/80 estruturais e 12/12 Chromium. Integração UI-escritor e produção continuam bloqueadas.
+
+## Etapa 7 — interface persistente de laboratório
+[Relatório](INTERFACE-REMOTA-EVIDENCIAS.md): 80/80 Node, 5/5 HTTP, 4/4 Chromium remoto, 12/12 Chromium anterior e 105/105 regressão no Hub. Contratos preservados. Sem fontes reais, publicação ou liberação de bloqueadores.
