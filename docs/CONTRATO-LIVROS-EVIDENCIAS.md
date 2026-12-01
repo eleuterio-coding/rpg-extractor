@@ -8,3 +8,6 @@ Contrato candidato implementado nas branches isoladas. [Hub](https://github.com/
 [Consumo experimental do catálogo no Hub](FICHAS-EXPERIMENTAIS-EVIDENCIAS.md), contrato inalterado; sem regras reais e sem importação.
 
 Validação final da Etapa 4 no Hub: 21/21 testes estruturais, 6/6 Chromium em duas execuções, contrato inalterado, fontes reais e importação bloqueadas. Ver relatório e checkpoint sincronizados.
+
+## Etapa 5 — Combate
+[Integração experimental no Hub](COMBATE-EXPERIMENTAL-EVIDENCIAS.md): 30/30 estruturais e 9/9 Chromium. Motor original fixado e contrato inalterado, sem regras reais, cálculos ou importação. Checkpoint sincronizado.
