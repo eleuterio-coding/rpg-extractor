@@ -17,3 +17,6 @@ Validação final da Etapa 4 no Hub: 21/21 testes estruturais, 6/6 Chromium em d
 
 ## Etapa 7 — Auditoria
 [Relatório consolidado](PRONTIDAO-LIVROS.md), contrato e checkpoints conferidos. Operação real bloqueada; nenhum gate encerrado. Sem publicação.
+
+## Etapa 7 — avanço técnico isolado
+[OPERACAO-LIVROS-EVIDENCIAS.md](OPERACAO-LIVROS-EVIDENCIAS.md): catálogo unificado, serviço persistente por contexto, 80/80 estruturais e 12/12 Chromium. Integração UI-escritor e produção continuam bloqueadas.
