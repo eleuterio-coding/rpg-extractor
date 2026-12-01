@@ -85,5 +85,49 @@
     "Mock translator only; no actual Chrome/IndexedDB browser run",
     "Partial translation is not homologation"
   ],
-  "status": "candidate"
+  "status": "passed_in_tested_scope",
+  "candidate": "c3108d45dac295279a1d82cb9690431ea7959d9b",
+  "regression": {
+    "generic": {
+      "passed": 78,
+      "total": 78
+    },
+    "rc3": {
+      "passed": 24,
+      "total": 24
+    },
+    "rc4": {
+      "passed": 22,
+      "total": 22
+    },
+    "scriptSRI": 11,
+    "originalControlIds": 43,
+    "collapsiblePanels": 6,
+    "uiStub": {
+      "defaultNoOp": true,
+      "unavailableTranslatorPartial": true,
+      "cacheUnavailable": true,
+      "progress": true,
+      "controlsRestored": true
+    },
+    "realSourceSample": {
+      "sourceCommit": "2512db75eb48ef06f6190b086a82430887906dca",
+      "files": [
+        "data/actions.json",
+        "data/conditionsdiseases.json"
+      ],
+      "records": 36,
+      "eligible": 237,
+      "initialLocalized": 233,
+      "failed": 4,
+      "resumedLocalized": 237,
+      "resumedCacheHits": 233,
+      "pendingAfter": 0,
+      "provider": "identity mock with simulated rejection",
+      "originalPreserved": true
+    }
+  },
+  "scope": "Code Mode JS; regression of core and interface stubs, not actual Chrome or full book",
+  "organizerUnchanged": true,
+  "importStillBlocked": true
 }
