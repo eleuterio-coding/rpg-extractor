@@ -11,3 +11,6 @@ Validação final da Etapa 4 no Hub: 21/21 testes estruturais, 6/6 Chromium em d
 
 ## Etapa 5 — Combate
 [Integração experimental no Hub](COMBATE-EXPERIMENTAL-EVIDENCIAS.md): 30/30 estruturais e 9/9 Chromium. Motor original fixado e contrato inalterado, sem regras reais, cálculos ou importação. Checkpoint sincronizado.
+
+## Etapa 6 — Regras da Casa
+[Integração consultiva no Hub](REGRAS-CASA-EXPERIMENTAIS-EVIDENCIAS.md): 40/40 estruturais, 12/12 Chromium, regressão 105/105. Contrato preservado, conteúdo real bloqueado. Checkpoint sincronizado.
