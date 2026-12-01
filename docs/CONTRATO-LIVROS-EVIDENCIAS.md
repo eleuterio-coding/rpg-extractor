@@ -6,3 +6,5 @@ Contrato candidato implementado nas branches isoladas. [Hub](https://github.com/
 
 ## Etapa 4 — Fichas
 [Consumo experimental do catálogo no Hub](FICHAS-EXPERIMENTAIS-EVIDENCIAS.md), contrato inalterado; sem regras reais e sem importação.
+
+Validação final da Etapa 4 no Hub: 21/21 testes estruturais, 6/6 Chromium em duas execuções, contrato inalterado, fontes reais e importação bloqueadas. Ver relatório e checkpoint sincronizados.
