@@ -3,3 +3,6 @@ Contrato candidato implementado nas branches isoladas. [Hub](https://github.com/
 
 ## Consumo experimental pelo Hub
 [Etapa 3](BIBLIOTECA-EXPERIMENTAL-EVIDENCIAS.md): fixture do contrato existente validada e armazenada localmente no Hub; 10/10 persistência e 3/3 Chromium. Contrato sem alteração, fontes reais bloqueadas.
+
+## Etapa 4 — Fichas
+[Consumo experimental do catálogo no Hub](FICHAS-EXPERIMENTAIS-EVIDENCIAS.md), contrato inalterado; sem regras reais e sem importação.
